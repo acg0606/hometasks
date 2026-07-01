@@ -1,57 +1,77 @@
-# React + TypeScript + Vite
+# HomeTasks
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplicacao web para gestao de tarefas domesticas com dashboard, historico diario e registro de fotos antes e depois de cada atividade.
 
-Currently, two official plugins are available:
+## Funcionalidades
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- Criacao de tarefas com titulo, descricao, categoria e data de vencimento
+- Dashboard com resumo de tarefas pendentes e concluidas
+- Filtro por status para facilitar o acompanhamento do dia
+- Tela de detalhes para marcar tarefa como concluida ou reabrir
+- Upload de imagens antes e depois, com suporte a camera e arrastar e soltar
+- Historico por data com contadores de tarefas concluidas e pendentes
+- Persistencia local no navegador usando `localStorage`
 
-## Expanding the ESLint configuration
+## Stack
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- React 18
+- TypeScript
+- Vite
+- React Router DOM
+- Zustand
+- Tailwind CSS
+- Lucide React
 
-```js
-export default tseslint.config({
-  extends: [
-    // Remove ...tseslint.configs.recommended and replace with this
-    ...tseslint.configs.recommendedTypeChecked,
-    // Alternatively, use this for stricter rules
-    ...tseslint.configs.strictTypeChecked,
-    // Optionally, add this for stylistic rules
-    ...tseslint.configs.stylisticTypeChecked,
-  ],
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ['./tsconfig.node.json', './tsconfig.app.json'],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-})
+## Como rodar o projeto
+
+### Requisitos
+
+- Node.js 18 ou superior
+- npm
+
+### Instalacao
+
+```bash
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### Ambiente de desenvolvimento
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default tseslint.config({
-  extends: [
-    // other configs...
-    // Enable lint rules for React
-    reactX.configs['recommended-typescript'],
-    // Enable lint rules for React DOM
-    reactDom.configs.recommended,
-  ],
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ['./tsconfig.node.json', './tsconfig.app.json'],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-})
+```bash
+npm run dev
 ```
+
+### Build de producao
+
+```bash
+npm run build
+```
+
+### Preview local da build
+
+```bash
+npm run preview
+```
+
+## Estrutura principal
+
+- `src/pages`: telas principais da aplicacao
+- `src/components`: componentes reutilizaveis
+- `src/store`: estado global e persistencia das tarefas
+- `src/types`: tipagens do dominio
+
+## Fluxo da aplicacao
+
+1. O usuario cria uma tarefa com informacoes basicas e, opcionalmente, imagens.
+2. A tarefa aparece no dashboard com status pendente.
+3. Na tela de detalhes, e possivel anexar evidencias e concluir a tarefa.
+4. Todas as informacoes ficam salvas localmente no navegador.
+5. O historico permite consultar as tarefas por dia.
+
+## Deploy
+
+O projeto inclui configuracao para deploy na Vercel em `vercel.json`.
+
+## Licenca
+
+Este projeto esta licenciado sob a licenca MIT. Consulte o arquivo `LICENSE`.

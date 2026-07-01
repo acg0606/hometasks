@@ -1,7 +1,9 @@
 {
   "name": "hometasks",
+  "description": "Aplicacao React para gestao de tarefas domesticas com dashboard, historico diario e fotos antes e depois.",
   "private": true,
   "version": "0.0.0",
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "dev": "vite",
